@@ -12,6 +12,9 @@ RUN cd /opt/netbox/venv/lib/python3.*/site-packages/netbox_topology_views/static
     cp switch.svg spine.svg && \
     cp switch.svg leaf.svg
 
+# Showroom single sign-on: pipeline steps of the Authentik OIDC login (configuration/oidc.py)
+COPY ./sso/pipeline.py /opt/netbox/netbox/netbox/showroom_sso.py
+
 # These lines are only required if your plugin has its own static files.
 COPY configuration/configuration.py /etc/netbox/config/configuration.py
 COPY configuration/plugins.py /etc/netbox/config/plugins.py

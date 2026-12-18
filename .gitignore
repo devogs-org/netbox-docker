@@ -10,5 +10,8 @@ configuration/ldap/*
 !configuration/ldap/extra.py
 !configuration/ldap/ldap_config.py
 !configuration/logging.py
+!configuration/oidc.py
 !configuration/plugins.py
 super-linter.log
+# Secrets of the showroom override (scripts/init-oidc-env.sh)
+.env
