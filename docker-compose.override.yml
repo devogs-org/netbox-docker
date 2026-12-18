@@ -23,6 +23,18 @@ services:
       backend: {}
     environment:
       CSRF_TRUSTED_ORIGINS: "https://netbox.${DOMAIN:-devogs.xyz}"
+      # Single sign-on with Authentik over OIDC (configuration/oidc.py, client "netbox" of showroom-identity).
+      # NETBOX_OIDC_SECRET: git-ignored .env, written by scripts/init-oidc-env.sh
+      SOCIAL_AUTH_OIDC_OIDC_ENDPOINT: "https://authentik.${DOMAIN:-devogs.xyz}/application/o/netbox/"
+      SOCIAL_AUTH_OIDC_KEY: "netbox"
+      SOCIAL_AUTH_OIDC_SECRET: "${NETBOX_OIDC_SECRET:?run scripts/init-oidc-env.sh}"
+      SOCIAL_AUTH_OIDC_CA_BUNDLE: "/showroom-ca/root-ca.pem"
+      # Signing out of NetBox also ends the Authentik session
+      LOGOUT_REDIRECT_URL: "https://authentik.${DOMAIN:-devogs.xyz}/application/o/netbox/end-session/"
+    volumes:
+      # Root CA of the lab Vault PKI (Authentik certificate), exported by showroom-plateform/scripts/vault-bootstrap.sh.
+      # Only the file is mounted
+      - ${PKI_EXPORT_DIR:-${HOME}/.showroom/pki}/root-ca.pem:/showroom-ca/root-ca.pem:ro
     labels:
       traefik.enable: "true"
       traefik.http.routers.netbox.rule: "Host(`netbox.${DOMAIN:-devogs.xyz}`)"
