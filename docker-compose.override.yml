@@ -1,5 +1,7 @@
 services:
   netbox:
+    # Back after a host reboot (Docker starts at boot), unless stopped by hand
+    restart: unless-stopped
     # Caps: peak memory since start x1.5 (measured 2026-12-18), CPU by role
     deploy:
       resources:
@@ -54,6 +56,8 @@ services:
       # - okta_openidconnect_secret
       # - google_oauth2_secret
   netbox-worker:
+    # Back after a host reboot (Docker starts at boot), unless stopped by hand
+    restart: unless-stopped
     # Caps: peak memory since start x1.5 (measured 2026-12-18), CPU by role
     deploy:
       resources:
@@ -63,6 +67,8 @@ services:
     image: netbox-plugins:${VERSION-v4.7.4-5.1.1}
 
   postgres:
+    # Back after a host reboot (Docker starts at boot), unless stopped by hand
+    restart: unless-stopped
     # Caps: peak memory since start x1.5 (measured 2026-12-18), CPU by role
     deploy:
       resources:
@@ -71,6 +77,8 @@ services:
           memory: 704M
 
   redis:
+    # Back after a host reboot (Docker starts at boot), unless stopped by hand
+    restart: unless-stopped
     # Caps: peak memory since start x1.5 (measured 2026-12-18), CPU by role
     deploy:
       resources:
@@ -79,6 +87,8 @@ services:
           memory: 64M
 
   redis-cache:
+    # Back after a host reboot (Docker starts at boot), unless stopped by hand
+    restart: unless-stopped
     # Caps: peak memory since start x1.5 (measured 2026-12-18), CPU by role
     deploy:
       resources:
